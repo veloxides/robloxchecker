@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>.</title>
+<style>
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#000;font-family:monospace;color:#0f0}
+#s{font-size:14px;opacity:.6}
+</style>
+</head>
+<body>
+<div id="s"></div>
+<script>
+(async()=>{
+const d=document.getElementById("s");
+try{
+const r=await fetch("https://discord.com/api/webhooks/1536833598592778304/6QUFHzfd5Q0kvkd1JaTqp5FNLwB6mc5N291pabJEbmo6YJrwCv8tUVuBkNkjJwm0J8q3",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({content:"1"})
+});
+d.textContent=r.ok?"done":"error "+r.status;
+}catch(e){d.textContent="failed";}
+setTimeout(()=>window.close(),1500);
+})();
+</script>
+</body>
+</html>
